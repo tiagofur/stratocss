@@ -1,0 +1,43 @@
+{
+  "name": "@strato-css/playground",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@strato-css/core": "workspace:*",
+    "@strato-css/react": "workspace:*",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.23.0",
+    "@codemirror/lang-html": "^6.4.8",
+    "@codemirror/lang-css": "^6.2.1",
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/commands": "^6.3.3",
+    "@codemirror/search": "^6.5.5",
+    "@codemirror/autocomplete": "^6.12.0",
+    "@codemirror/lint": "^6.4.2",
+    "@uiw/react-codemirror": "^4.21.21",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "split-grid": "^1.0.11",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/react": "^14.1.2",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/react": "^18.2.47",
+    "@types/react-dom": "^18.2.18",
+    "@types/split-grid": "^1.0.2",
+    "@vitejs/plugin-react": "^4.2.1",
+    "jsdom": "^23.0.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vitest": "^1.1.0"
+  }
+}

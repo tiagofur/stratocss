@@ -1,0 +1,54 @@
+{
+  "name": "@strato-css/solid",
+  "version": "0.0.1",
+  "description": "Solid.js integration for Strato CSS framework",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "strato-css",
+    "solid-js",
+    "css",
+    "atomic-css"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@strato-css/core": "workspace:*",
+    "solid-js": "^1.8.11"
+  },
+  "devDependencies": {
+    "@strato-css/config": "workspace:*",
+    "@solidjs/testing-library": "^0.8.5",
+    "@vitest/ui": "^1.1.0",
+    "solid-js": "^1.8.11",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "peerDependencies": {
+    "solid-js": ">=1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

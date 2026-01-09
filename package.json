@@ -1,0 +1,47 @@
+{
+  "name": "strato-css",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Professional CSS framework built on UnoCSS",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "test": "turbo run test",
+    "test:ui": "turbo run test:ui",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules **/node_modules",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "prepare": "husky install",
+    "quality:check": "tsx tools/scripts/check-coverage.ts",
+    "quality:bundle": "tsx tools/scripts/analyze-bundles.ts",
+    "quality:lint": "tsx tools/scripts/lint-all.ts",
+    "quality:format": "tsx tools/scripts/format-all.ts",
+    "quality:typecheck": "tsx tools/scripts/typecheck-all.ts",
+    "quality:benchmark": "tsx tools/scripts/benchmark.ts",
+    "quality:docs": "tsx tools/scripts/validate-docs.ts",
+    "quality:a11y": "tsx tools/scripts/check-a11y.ts",
+    "quality:all": "pnpm quality:lint && pnpm quality:typecheck && pnpm quality:format && pnpm quality:check",
+    "release:prepare": "tsx tools/scripts/prepare-release.ts",
+    "release:publish": "tsx tools/scripts/publish-release.ts",
+    "release": "pnpm release:prepare && pnpm release:publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.1",
+    "@types/node": "^20.11.5",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.4",
+    "tsx": "^4.7.0",
+    "turbo": "^1.11.3",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.1"
+}

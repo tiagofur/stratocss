@@ -1,0 +1,15 @@
+{
+  "extends": "@strato-css/config/tsconfig/library.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../config" },
+    { "path": "../core" }
+  ]
+}

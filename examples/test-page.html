@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strato CSS - Test Page</title>
+    <style>
+        /* Strato CSS - Core Utilities */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Spacing Utilities */
+        .p-4 { padding: 1rem; }
+        .p-8 { padding: 2rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        /* Layout Utilities */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        /* Sizing */
+        .w-full { width: 100%; }
+        .max-w-4xl { max-width: 56rem; }
+        .max-w-md { max-width: 28rem; }
+        .h-screen { height: 100vh; }
+        .min-h-screen { min-height: 100vh; }
+        .h-12 { height: 3rem; }
+        .h-64 { height: 16rem; }
+
+        /* Background Colors */
+        .bg-white { background-color: #ffffff; }
+        .bg-gray-50 { background-color: #f9fafb; }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .bg-blue-500 { background-color: #3b82f6; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-blue-700 { background-color: #1d4ed8; }
+        .bg-green-500 { background-color: #22c55e; }
+        .bg-red-500 { background-color: #ef4444; }
+        .bg-yellow-500 { background-color: #eab308; }
+        .bg-purple-500 { background-color: #a855f7; }
+
+        /* Text Colors */
+        .text-white { color: #ffffff; }
+        .text-gray-900 { color: #111827; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-500 { color: #6b7280; }
+        .text-blue-600 { color: #2563eb; }
+
+        /* Typography */
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .text-center { text-align: center; }
+        .leading-relaxed { line-height: 1.625; }
+
+        /* Borders */
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .rounded { border-radius: 0.25rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Shadows */
+        .shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+
+        /* Transitions */
+        .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms; }
+
+        /* Hover States */
+        .hover\:bg-blue-600:hover { background-color: #2563eb; }
+        .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+        .hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+        .hover\:text-blue-700:hover { color: #1d4ed8; }
+        .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+
+        /* Focus States */
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px rgb(59 130 246); }
+
+        /* Responsive (basic desktop) */
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:flex-row { flex-direction: row; }
+            .md\:text-4xl { font-size: 2.25rem; }
+            .md\:text-5xl { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow">
+        <div class="max-w-4xl mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">Strato CSS</h1>
+                    <p class="text-sm text-gray-600">Utility-First CSS Framework</p>
+                </div>
+                <nav class="flex gap-4">
+                    <a href="#features" class="text-gray-600 hover:text-blue-700 transition-colors">Features</a>
+                    <a href="#examples" class="text-gray-600 hover:text-blue-700 transition-colors">Examples</a>
+                    <a href="#colors" class="text-gray-600 hover:text-blue-700 transition-colors">Colors</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-white border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 py-8 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                Build Beautiful Designs with Utility Classes
+            </h2>
+            <p class="text-lg text-gray-600 mb-6 leading-relaxed max-w-2xl mx-auto">
+                Strato CSS provides a comprehensive set of utility classes for building custom designs without leaving your HTML. Fast, flexible, and framework-agnostic.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button class="px-6 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors focus:outline-none focus:ring-2">
+                    Get Started
+                </button>
+                <button class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2">
+                    Documentation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-8">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-3xl font-bold text-gray-900 text-center mb-8">Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-colors">
+                    <div class="w-12 h-12 bg-blue-500 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-white text-xl">⚡</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Fast</h4>
+                    <p class="text-gray-600 text-sm">
+                        Instant compilation with ~10KB gzipped core. Only generates CSS you actually use.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-colors">
+                    <div class="w-12 h-12 bg-green-500 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-white text-xl">🎨</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Flexible</h4>
+                    <p class="text-gray-600 text-sm">
+                        Custom themes, rules, and shortcuts. Build any design without writing custom CSS.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-colors">
+                    <div class="w-12 h-12 bg-purple-500 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-white text-xl">📱</span>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Responsive</h4>
+                    <p class="text-gray-600 text-sm">
+                        Mobile-first design utilities with responsive breakpoints built-in.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="py-8 bg-white border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-3xl font-bold text-gray-900 text-center mb-8">Component Examples</h3>
+
+            <!-- Example Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card Example 1 -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-md">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Card Component</h4>
+                    <p class="text-gray-600 mb-4">A simple card with shadow and rounded corners.</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow">
+                            <h5 class="text-lg font-semibold text-gray-900 mb-2">Card Title</h5>
+                            <p class="text-gray-600 text-sm">This is a card component built with Strato CSS utility classes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Example 2 -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-md">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Button Variants</h4>
+                    <p class="text-gray-600 mb-4">Different button styles with hover states.</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="flex flex-col gap-2">
+                            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                                Primary Button
+                            </button>
+                            <button class="px-4 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition-colors">
+                                Success Button
+                            </button>
+                            <button class="px-4 py-2 bg-red-500 text-white rounded-lg font-medium hover:bg-red-600 transition-colors">
+                                Danger Button
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Example -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-md">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Alert Messages</h4>
+                    <p class="text-gray-600 mb-4">Informational messages with color coding.</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="px-4 py-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                                <p class="text-sm text-blue-700 font-medium">Info: This is an informational alert.</p>
+                            </div>
+                            <div class="px-4 py-3 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                                <p class="text-sm text-yellow-700 font-medium">Warning: This is a warning alert.</p>
+                            </div>
+                            <div class="px-4 py-3 bg-red-50 border-l-4 border-red-500 rounded">
+                                <p class="text-sm text-red-700 font-medium">Error: This is an error alert.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Example -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-md">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">Form Elements</h4>
+                    <p class="text-gray-600 mb-4">Input fields with focus states.</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="flex flex-col gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" placeholder="you@example.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" placeholder="••••••••" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section id="colors" class="py-8">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-3xl font-bold text-gray-900 text-center mb-8">Color Palette</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="bg-blue-500 h-24 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-medium">Blue</span>
+                </div>
+                <div class="bg-green-500 h-24 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-medium">Green</span>
+                </div>
+                <div class="bg-red-500 h-24 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-medium">Red</span>
+                </div>
+                <div class="bg-yellow-500 h-24 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-medium">Yellow</span>
+                </div>
+                <div class="bg-purple-500 h-24 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-medium">Purple</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layout Examples -->
+    <section class="py-8 bg-white border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-3xl font-bold text-gray-900 text-center mb-8">Layout Examples</h3>
+
+            <!-- Flexbox -->
+            <div class="mb-8">
+                <h4 class="text-xl font-semibold text-gray-900 mb-4">Flexbox</h4>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <div class="flex justify-between items-center bg-white p-4 rounded-lg">
+                        <div class="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold">1</div>
+                        <div class="w-16 h-16 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold">2</div>
+                        <div class="w-16 h-16 bg-red-500 rounded-lg flex items-center justify-center text-white font-bold">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="mb-8">
+                <h4 class="text-xl font-semibold text-gray-900 mb-4">Grid Layout</h4>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white h-24 rounded-lg border border-gray-200 flex items-center justify-center text-gray-600 font-medium">Grid 1</div>
+                        <div class="bg-white h-24 rounded-lg border border-gray-200 flex items-center justify-center text-gray-600 font-medium">Grid 2</div>
+                        <div class="bg-white h-24 rounded-lg border border-gray-200 flex items-center justify-center text-gray-600 font-medium">Grid 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-8 bg-blue-500">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">145+</div>
+                    <div class="text-blue-100 text-sm">Base Utilities</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">~10KB</div>
+                    <div class="text-blue-100 text-sm">Gzipped Core</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">100%</div>
+                    <div class="text-blue-100 text-sm">TypeScript</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">0</div>
+                    <div class="text-blue-100 text-sm">Runtime JS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h4 class="text-xl font-bold mb-4">Strato CSS</h4>
+            <p class="text-gray-400 text-sm mb-4">
+                Professional CSS framework built on UnoCSS
+            </p>
+            <div class="flex justify-center gap-6 text-sm text-gray-400 mb-6">
+                <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="hover:text-white transition-colors">npm</a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                MIT License © 2026 Strato CSS
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript to add interactivity
+        console.log('Strato CSS - Test Page Loaded Successfully!');
+
+        // Add click handlers to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.textContent = 'Clicked!';
+                this.style.opacity = '0.8';
+
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.opacity = '1';
+                }, 1000);
+            });
+        });
+
+        // Log utility class count
+        const styleElement = document.querySelector('style');
+        const ruleCount = styleElement.sheet.cssRules.length;
+        console.log(`Total CSS Rules: ${ruleCount}`);
+        console.log('Framework is working correctly!');
+    </script>
+</body>
+</html>

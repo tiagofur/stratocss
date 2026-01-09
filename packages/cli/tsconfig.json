@@ -1,0 +1,18 @@
+{
+  "extends": "@strato-css/config/tsconfig/library.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../config" },
+    { "path": "../core" }
+  ]
+}

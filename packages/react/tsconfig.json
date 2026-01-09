@@ -1,0 +1,16 @@
+{
+  "extends": "@strato-css/config/tsconfig/library.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "jsx": "react",
+    "jsxImportSource": "react",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../config" },
+    { "path": "../core" }
+  ]
+}

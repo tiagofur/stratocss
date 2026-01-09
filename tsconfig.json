@@ -1,0 +1,20 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/preset-base" },
+    { "path": "./packages/preset-advanced" },
+    { "path": "./packages/vite" },
+    { "path": "./packages/webpack" },
+    { "path": "./packages/postcss" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/react" },
+    { "path": "./packages/vue" },
+    { "path": "./packages/svelte" },
+    { "path": "./packages/solid" },
+    { "path": "./packages/config" },
+    { "path": "./packages/eslint-config" },
+    { "path": "./apps/docs" },
+    { "path": "./apps/playground" }
+  ]
+}

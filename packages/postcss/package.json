@@ -1,0 +1,53 @@
+{
+  "name": "@strato-css/postcss",
+  "version": "0.0.1",
+  "description": "PostCSS integration for Strato CSS framework",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "strato-css",
+    "postcss",
+    "postcss-plugin",
+    "css",
+    "atomic-css"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@strato-css/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@strato-css/config": "workspace:*",
+    "@vitest/ui": "^1.1.0",
+    "postcss": "^8.4.33",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "peerDependencies": {
+    "postcss": ">=8.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@strato-css/preset-advanced",
+  "version": "0.0.1",
+  "description": "Advanced preset for Strato CSS with animations, transforms, and backdrop filters",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "strato-css",
+    "preset",
+    "advanced",
+    "animations",
+    "transforms",
+    "uno-css"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@strato-css/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@strato-css/config": "workspace:*",
+    "@vitest/ui": "^1.1.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

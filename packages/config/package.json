@@ -1,0 +1,17 @@
+{
+  "name": "@strato-css/config",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Shared configurations for Strato CSS packages",
+  "files": [
+    "tsconfig",
+    "eslint",
+    "prettier",
+    "vitest"
+  ],
+  "scripts": {
+    "lint": "eslint . --ext .js,.ts",
+    "format": "prettier --write \"**/*.{js,ts,json,md}\"",
+    "typecheck": "tsc --noEmit"
+  }
+}
