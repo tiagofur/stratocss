@@ -34,7 +34,7 @@
     "@types/node": "^20.11.5",
     "husky": "^8.0.3",
     "lint-staged": "^15.2.0",
-    "prettier": "^3.2.4",
+    "prettier": "^3.7.4",
     "tsx": "^4.7.0",
     "turbo": "^1.11.3",
     "typescript": "^5.3.3"
