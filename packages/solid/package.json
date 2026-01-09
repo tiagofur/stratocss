@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@strato-css/config": "workspace:*",
-    "@solidjs/testing-library": "^0.8.5",
+    "@solidjs/testing-library": "^0.8.10",
     "@vitest/ui": "^1.1.0",
     "solid-js": "^1.8.11",
     "typescript": "^5.3.3",
