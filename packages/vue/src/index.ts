@@ -1,7 +1,7 @@
 import type { App, Directive, Plugin } from 'vue';
 import { createGenerator, type UserConfig, type Theme } from '@strato-css/core';
 
-interface StratoVueOptions extends UserConfig {}
+interface StratoVueOptions extends UserConfig { }
 
 let globalGenerator: ReturnType<typeof createGenerator> | null = null;
 let globalConfig: UserConfig = {};
@@ -48,7 +48,7 @@ function applyClasses(el: HTMLElement, value: string | string[] | undefined) {
  */
 export function useStrato(
   utilities: string | string[] | ReturnType<typeof import('vue')['ref']> | ReturnType<typeof import('vue')['computed']>
-): ReturnType<typeof import('vue')['ref'<string>> {
+): import('vue').Ref<string> {
   // Import Vue functions dynamically to avoid dependency issues
   const { ref, computed, unref } = require('vue');
 
@@ -87,7 +87,7 @@ export function useStrato(
  * console.log(theme.value.colors.primary);
  * ```
  */
-export function useStratoTheme(): ReturnType<typeof import('vue')['ref'<Theme>> {
+export function useStratoTheme(): any {
   // Import Vue functions dynamically
   const { ref } = require('vue');
 

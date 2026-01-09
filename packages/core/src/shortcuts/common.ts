@@ -52,9 +52,8 @@ export const commonShortcuts = {
 
   // Shadows
   'shadow': 'shadow-md',
-  'shadow-lg': 'shadow-lg',
-  'shadow-xl': 'shadow-xl',
-  'shadow-none': 'shadow-none',
+  'shadow-soft': 'shadow-sm',
+  'shadow-strong': 'shadow-xl',
 
   // Rounded
   'rounded': 'rounded-md',

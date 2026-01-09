@@ -2,8 +2,8 @@ import { defineConfig } from 'tsup';
 
 export default defineConfig({
   entry: [
-    'src/index.ts',
-    'src/jsx-runtime.ts'
+    'src/index.tsx',
+    'src/jsx-runtime.tsx'
   ],
   format: ['esm', 'cjs'],
   dts: true,

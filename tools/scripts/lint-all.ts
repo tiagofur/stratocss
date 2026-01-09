@@ -4,7 +4,7 @@
  */
 
 import { execSync } from 'child_process';
-import { existsSync } from 'fs';
+import { existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 interface LintResult {
@@ -20,9 +20,7 @@ const appsDir = join(process.cwd(), 'apps');
 function getPackageDirs(dir: string): string[] {
   if (!existsSync(dir)) return [];
 
-  return execSync('ls -1', { cwd: dir, encoding: 'utf-8' })
-    .split('\n')
-    .filter((name) => name && !name.startsWith('.'));
+  return readdirSync(dir).filter((name) => name && !name.startsWith('.'));
 }
 
 function lintPackage(packageDir: string, basePath: string): LintResult {

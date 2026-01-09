@@ -4,16 +4,12 @@ import type { Variant } from '../types';
  * Hover state variant
  * Example: hover:bg-blue-500
  */
-export const hoverVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('hover:')) {
-      return {
-        input: input.slice(6),
-        matcher: input,
-        selector: '&:hover',
-        layer: 'utilities'
-      };
-    }
+export const hoverVariant: Variant = (input: string) => {
+  if (input.startsWith('hover:')) {
+    return {
+      matcher: input.slice(6),
+      selector: (s: string) => `${s}:hover`
+    };
   }
 };
 
@@ -21,16 +17,12 @@ export const hoverVariant: Variant = {
  * Focus state variant
  * Example: focus:ring-2
  */
-export const focusVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('focus:')) {
-      return {
-        input: input.slice(6),
-        matcher: input,
-        selector: '&:focus',
-        layer: 'utilities'
-      };
-    }
+export const focusVariant: Variant = (input: string) => {
+  if (input.startsWith('focus:')) {
+    return {
+      matcher: input.slice(6),
+      selector: (s: string) => `${s}:focus`
+    };
   }
 };
 
@@ -38,16 +30,12 @@ export const focusVariant: Variant = {
  * Focus-within variant
  * Example: focus-within:text-blue-500
  */
-export const focusWithinVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('focus-within:')) {
-      return {
-        input: input.slice(13),
-        matcher: input,
-        selector: '&:focus-within',
-        layer: 'utilities'
-      };
-    }
+export const focusWithinVariant: Variant = (input: string) => {
+  if (input.startsWith('focus-within:')) {
+    return {
+      matcher: input.slice(13),
+      selector: (s: string) => `${s}:focus-within`
+    };
   }
 };
 
@@ -55,16 +43,12 @@ export const focusWithinVariant: Variant = {
  * Active state variant
  * Example: active:bg-blue-700
  */
-export const activeVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('active:')) {
-      return {
-        input: input.slice(7),
-        matcher: input,
-        selector: '&:active',
-        layer: 'utilities'
-      };
-    }
+export const activeVariant: Variant = (input: string) => {
+  if (input.startsWith('active:')) {
+    return {
+      matcher: input.slice(7),
+      selector: (s: string) => `${s}:active`
+    };
   }
 };
 
@@ -72,16 +56,12 @@ export const activeVariant: Variant = {
  * Disabled state variant
  * Example: disabled:opacity-50
  */
-export const disabledVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('disabled:')) {
-      return {
-        input: input.slice(9),
-        matcher: input,
-        selector: '&:disabled',
-        layer: 'utilities'
-      };
-    }
+export const disabledVariant: Variant = (input: string) => {
+  if (input.startsWith('disabled:')) {
+    return {
+      matcher: input.slice(9),
+      selector: (s: string) => `${s}:disabled`
+    };
   }
 };
 
@@ -89,16 +69,12 @@ export const disabledVariant: Variant = {
  * Group hover variant
  * Example: group-hover:bg-blue-500
  */
-export const groupHoverVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('group-hover:')) {
-      return {
-        input: input.slice(12),
-        matcher: input,
-        selector: ':merge(.group):hover &',
-        layer: 'utilities'
-      };
-    }
+export const groupHoverVariant: Variant = (input: string) => {
+  if (input.startsWith('group-hover:')) {
+    return {
+      matcher: input.slice(12),
+      selector: (s: string) => `:merge(.group):hover ${s}`
+    };
   }
 };
 
@@ -106,16 +82,12 @@ export const groupHoverVariant: Variant = {
  * Peer variants
  * Example: peer-checked:bg-blue-500
  */
-export const peerCheckedVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('peer-checked:')) {
-      return {
-        input: input.slice(13),
-        matcher: input,
-        selector: ':merge(.peer):checked + &',
-        layer: 'utilities'
-      };
-    }
+export const peerCheckedVariant: Variant = (input: string) => {
+  if (input.startsWith('peer-checked:')) {
+    return {
+      matcher: input.slice(13),
+      selector: (s: string) => `:merge(.peer):checked + ${s}`
+    };
   }
 };
 

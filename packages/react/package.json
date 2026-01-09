@@ -1,6 +1,6 @@
 {
   "name": "@strato-css/react",
-  "version": "0.0.1",
+  "version": "1.1.0",
   "description": "React integration for Strato CSS framework",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -8,14 +8,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./jsx-runtime": {
+      "types": "./dist/jsx-runtime.d.ts",
       "import": "./dist/jsx-runtime.js",
-      "require": "./dist/jsx-runtime.cjs",
-      "types": "./dist/jsx-runtime.d.ts"
+      "require": "./dist/jsx-runtime.cjs"
     }
   },
   "files": [
@@ -40,7 +40,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@strato-css/core": "workspace:*"
+    "@strato-css/core": "1.1.0"
   },
   "devDependencies": {
     "@strato-css/config": "workspace:*",

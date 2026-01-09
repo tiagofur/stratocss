@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@strato-css/config", "@strato-css/playground", "@strato-css/docs"]
+  "ignore": ["@strato-css/playground", "@strato-css/docs"]
 }

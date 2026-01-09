@@ -31,7 +31,7 @@ export function StratoProvider({ children, config = {} }: StratoProviderProps) {
   const value = useMemo(
     () => ({
       generator,
-      config
+      config,
     }),
     [generator, config]
   );
@@ -49,7 +49,7 @@ function useStratoContext() {
     // Return default generator if no provider
     return {
       generator: createGenerator(),
-      config: {}
+      config: {},
     };
   }
 
@@ -65,9 +65,7 @@ function useStratoContext() {
  * return <div className={classes}>Hello</div>;
  * ```
  */
-export function useStrato(
-  utilities: string | string[] | undefined
-): string {
+export function useStrato(utilities: string | string[] | undefined): string {
   const { generator } = useStratoContext();
 
   const utilitiesArray = useMemo(
@@ -75,14 +73,11 @@ export function useStrato(
     [utilities]
   );
 
-  const result = useMemo(
-    () => {
-      if (!utilitiesArray.length) return '';
+  const result = useMemo(() => {
+    if (!utilitiesArray.length) return '';
 
-      return utilitiesArray.join(' ');
-    },
-    [utilitiesArray]
-  );
+    return utilitiesArray.join(' ');
+  }, [utilitiesArray]);
 
   return result;
 }
@@ -115,9 +110,7 @@ export function useStratoTheme(): Theme {
  * return <div style={style}>Hello</div>;
  * ```
  */
-export function useStratoStyle(
-  utilities: string | string[] | undefined
-): React.CSSProperties {
+export function useStratoStyle(utilities: string | string[] | undefined): React.CSSProperties {
   const { generator } = useStratoContext();
 
   const utilitiesArray = useMemo(
@@ -133,7 +126,7 @@ export function useStratoStyle(
     const styles: React.CSSProperties = {};
 
     // Common utility mappings
-    utilitiesArray.forEach(util => {
+    utilitiesArray.forEach((util) => {
       // Padding
       const pMatch = util.match(/^p-(\d+)$/);
       if (pMatch) {
@@ -194,13 +187,8 @@ export function useStratoStyle(
  * return <div className={classes}>Hello</div>;
  * ```
  */
-export function useStratoClasses(
-  ...classes: (string | undefined | null | false)[[]
-): string {
-  const result = useMemo(
-    () => classes.filter(Boolean).join(' '),
-    [classes]
-  );
+export function useStratoClasses(...classes: (string | undefined | null | false)[]): string {
+  const result = useMemo(() => classes.filter(Boolean).join(' '), [classes]);
 
   return result;
 }

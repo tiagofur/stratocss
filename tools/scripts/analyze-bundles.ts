@@ -4,7 +4,7 @@
  */
 
 import { execSync } from 'child_process';
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 interface BundleInfo {
@@ -93,13 +93,7 @@ async function main() {
   console.log('📦 Analyzing bundle sizes...\n');
 
   // Get all packages
-  const packageDirs = execSync('ls -1', {
-    cwd: packagesDir,
-    encoding: 'utf-8',
-  })
-    .trim()
-    .split('\n')
-    .filter((d) => d && !d.startsWith('.'));
+  const packageDirs = readdirSync(packagesDir).filter((d) => d && !d.startsWith('.'));
 
   const packageBundles: PackageBundles[] = [];
 

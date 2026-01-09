@@ -4,7 +4,7 @@
  */
 
 import { execSync } from 'child_process';
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 interface PackageJson {
@@ -13,7 +13,7 @@ interface PackageJson {
   private?: boolean;
 }
 
-const version = '0.1.0';
+const version = '0.0.1';
 
 function checkVersion() {
   console.log('🔍 Checking version consistency...\n');
@@ -23,9 +23,7 @@ function checkVersion() {
 
   const getPackageDirs = (dir: string) => {
     if (!existsSync(dir)) return [];
-    return execSync('ls -1', { cwd: dir, encoding: 'utf-8' })
-      .split('\n')
-      .filter((name) => name && !name.startsWith('.'));
+    return readdirSync(dir).filter((name) => name && !name.startsWith('.'));
   };
 
   const packageDirs = getPackageDirs(packagesDir);
@@ -34,12 +32,12 @@ function checkVersion() {
   const checkDir = (dir: string, basePath: string) => {
     const pkgPath = join(basePath, dir, 'package.json');
 
-    if (!existsSync(pkgPath)) return;
+    if (!existsSync(pkgPath)) return true;
 
     const pkg: PackageJson = JSON.parse(readFileSync(pkgPath, 'utf-8'));
 
     // Skip private packages
-    if (pkg.private) return;
+    if (pkg.private) return true;
 
     if (pkg.version !== version) {
       console.log(`⚠️  ${pkg.name}: version ${pkg.version} (expected ${version})`);
@@ -95,12 +93,7 @@ function checkReadmes() {
   console.log('\n🔍 Checking README files...\n');
 
   const packagesDir = join(process.cwd(), 'packages');
-  const packageDirs = execSync('ls -1', {
-    cwd: packagesDir,
-    encoding: 'utf-8',
-  })
-    .split('\n')
-    .filter((name) => name && !name.startsWith('.'));
+  const packageDirs = readdirSync(packagesDir).filter((name) => name && !name.startsWith('.'));
 
   let allHaveReadme = true;
 

@@ -9,8 +9,5 @@ export default defineConfig({
   clean: true,
   treeshake: true,
   external: ['@strato-css/core', 'chalk', 'commander', 'ora'],
-  target: 'es2020',
-  banner: {
-    js: '#!/usr/bin/env node'
-  }
+  target: 'es2020'
 });

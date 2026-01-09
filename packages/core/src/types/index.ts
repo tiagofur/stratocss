@@ -1,4 +1,14 @@
-import type { UnoGenerator, UserConfig as UnoConfig, Theme } from '@unocss/core';
+import type {
+  UnoGenerator,
+  UserConfig as UnoConfig,
+  Preset as UnoPreset,
+  Rule as UnoRule,
+  StaticRule as UnoStaticRule,
+  DynamicRule as UnoDynamicRule,
+  Shortcut as UnoShortcut
+} from '@unocss/core';
+
+export type Theme = Record<string, any>;
 
 /**
  * Strato CSS main configuration options
@@ -20,6 +30,16 @@ export interface UserConfig extends Partial<UnoConfig> {
    */
   includeDefaultPreset?: boolean;
 }
+
+/**
+ * Preset definition
+ */
+export type Preset<T extends object = object> = UnoPreset<T>;
+
+/**
+ * Preset options
+ */
+export type PresetOptions = Record<string, any>;
 
 /**
  * Context object passed through the generation pipeline
@@ -59,72 +79,19 @@ export interface GenerateResult {
 /**
  * Utility rule definition
  */
-export interface Rule {
-  /**
-   * Rule matcher - can be a string, regex, or function
-   */
-  matcher: string | RegExp | ((input: string) => boolean);
-
-  /**
-   * CSS properties to generate
-   */
-  body: Record<string, string> | ((match: RegExpMatchArray) => Record<string, string>);
-
-  /**
-   * Rule layer
-   */
-  layer?: string;
-
-  /**
-   * Rule variants
-   */
-  variants?: string[];
-}
+export type Rule<T extends object = object> = UnoRule<T>;
+export type StaticRule = UnoStaticRule;
+export type DynamicRule<T extends object = object> = UnoDynamicRule<T>;
 
 /**
  * Variant definition
  */
-export interface Variant {
-  /**
-   * Variant matcher function
-   */
-  match: (input: string) => VariantMatched | undefined;
-
-  /**
-   * Variant layer
-   */
-  layer?: string;
-}
-
-/**
- * Result of variant matching
- */
-export interface VariantMatched {
-  /**
-   * Matched input string
-   */
-  input: string;
-
-  /**
-   * Matched utility
-   */
-  matcher: string;
-
-  /**
-   * Selector to apply
-   */
-  selector?: ((input: string) => string) | string;
-
-  /**
-   * Variant layer
-   */
-  layer?: string;
-}
+export type Variant = any;
 
 /**
  * Shortcut definition
  */
-export type Shortcut = string | string[];
+export type Shortcut = UnoShortcut;
 
 /**
  * Shortcuts map

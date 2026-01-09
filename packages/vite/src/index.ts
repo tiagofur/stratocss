@@ -1,6 +1,7 @@
-import type { Plugin, UserConfig } from 'vite';
+import type { Plugin, ResolvedConfig } from 'vite';
 import type { UserConfig as StratoConfig } from '@strato-css/core';
 import { createGenerator } from '@strato-css/core';
+import path from 'node:path';
 
 export interface StratoViteOptions extends StratoConfig {
   /**
@@ -17,7 +18,6 @@ export interface StratoViteOptions extends StratoConfig {
 
   /**
    * Include paths for scanning
-   * @default ['src/**/*.{html,js,ts,jsx,tsx,vue,svelte}']
    */
   include?: string[];
 
@@ -30,23 +30,13 @@ export interface StratoViteOptions extends StratoConfig {
 
 /**
  * Strato CSS Vite plugin
- *
- * @example
- * ```ts
- * import { defineConfig } from 'vite';
- * import strato from '@strato-css/vite';
- *
- * export default defineConfig({
- *   plugins: [strato()]
- * });
- * ```
  */
 export default function strato(options: StratoViteOptions = {}): Plugin {
   const {
     enabled = true,
     inject = true,
-    include = ['src/**/*.{html,js,ts,jsx,tsx,vue,svelte}'],
-    exclude = ['node_modules', 'dist', 'build'],
+    include = ['src/**/*.{html,js,ts,jsx,tsx,vue,svelte,astro}'],
+    exclude = ['node_modules', 'dist', 'build', '.astro', '.github'],
     ...stratoConfig
   } = options;
 
@@ -54,117 +44,62 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
     return {
       name: '@strato-css/vite',
       apply: 'serve',
-      enforce: 'pre',
-      transform(_code, _id) {
-        return null;
-      }
+      enforce: 'pre'
     };
   }
 
   const generator = createGenerator(stratoConfig);
-  const virtualModuleId = 'virtual:strato-css';
-  const resolvedVirtualModuleId = '\0' + virtualModuleId;
+  const VIRTUAL_ID = 'virtual:strato.css';
+  const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID + '.css';
+  let viteConfig: ResolvedConfig;
 
   return {
     name: '@strato-css/vite',
-
-    // Run before other plugins
     enforce: 'pre',
 
-    // Configure Vite resolve
-    config(config: UserConfig) {
-      return {
-        resolve: {
-          alias: {
-            ...config.resolve?.alias,
-            [virtualModuleId]: resolvedVirtualModuleId
-          }
-        }
-      };
+    configResolved(config) {
+      viteConfig = config;
     },
 
-    // Resolve virtual module
     resolveId(id) {
-      if (id === virtualModuleId) {
-        return resolvedVirtualModuleId;
+      if (id === VIRTUAL_ID || id === `/${VIRTUAL_ID}` || id.startsWith(VIRTUAL_ID + '?')) {
+        return RESOLVED_VIRTUAL_ID;
       }
+      return null;
     },
 
-    // Load virtual module
     async load(id) {
-      if (id === resolvedVirtualModuleId) {
+      if (id === RESOLVED_VIRTUAL_ID) {
+        // Resolve absolute paths for scanning
+        const root = viteConfig ? viteConfig.root : process.cwd();
+
+        // Fast-glob needs forward slashes even on Windows
+        const normalizePath = (p: string) => p.replace(/\\/g, '/');
+        const absoluteInclude = include.map(p => {
+          const joined = path.isAbsolute(p) ? p : path.resolve(root, p);
+          return normalizePath(joined);
+        });
+
         // Generate CSS from scanned files
-        const result = await generator.generateFromFiles(include, exclude);
+        const result = await generator.generateFromFiles(absoluteInclude, exclude);
 
-        // Return the CSS as a module
-        return `
-          const css = ${JSON.stringify(result.css)};
-          const style = document.createElement('style');
-          style.textContent = css;
-          document.head.appendChild(style);
+        console.log(`[strato:vite] Generated CSS length: ${result.css.length}`);
 
-          export default css;
-        `;
+        return result.css;
       }
-    },
-
-    // Transform files to extract classes
-    async transform(code, id) {
-      // Skip virtual modules and node_modules
-      if (id.includes('node_modules') || id.startsWith('\0')) {
-        return null;
-      }
-
-      // Check if file should be processed
-      const shouldProcess =
-        (id.match(/\.(html|js|ts|jsx|tsx|vue|svelte)$/) && !id.match(/node_modules/));
-
-      if (!shouldProcess) {
-        return null;
-      }
-
-      // Generate CSS from the file
-      const result = await generator.generateFromString(code);
-
-      if (result.matched.length === 0) {
-        return null;
-      }
-
-      // Inject the CSS import if enabled
-      if (inject) {
-        const importStatement = `import '${virtualModuleId}';`;
-
-        // Add import to the file
-        if (code.includes('import ') || code.includes('export ')) {
-          return {
-            code: importStatement + '\n' + code,
-            map: null
-          };
-        } else {
-          return {
-            code: importStatement + '\n' + code,
-            map: null
-          };
-        }
-      }
-
       return null;
     },
 
     // Handle HMR
     handleHotUpdate({ file, server }) {
-      // Check if file should trigger CSS regeneration
-      const shouldProcess =
-        (file.match(/\.(html|js|ts|jsx|tsx|vue|svelte)$/) && !file.match(/node_modules/));
-
-      if (shouldProcess) {
-        // Invalidate the virtual module
-        const module = server.moduleGraph.getModuleById(resolvedVirtualModuleId);
-        if (module) {
-          server.moduleGraph.invalidateModule(module);
+      const isRelevant = /\.(html|js|ts|jsx|tsx|vue|svelte|astro)$/.test(file);
+      if (isRelevant) {
+        const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID);
+        if (mod) {
+          server.moduleGraph.invalidateModule(mod);
         }
 
-        // Send HMR update
+        // Force reload to ensure the injected CSS is updated
         server.ws.send({
           type: 'full-reload',
           path: '*'
@@ -174,5 +109,5 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
   };
 }
 
-export { strato as default, createGenerator };
-export type { StratoViteOptions, StratoConfig };
+export { createGenerator };
+export type { StratoConfig };

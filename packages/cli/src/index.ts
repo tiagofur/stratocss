@@ -6,7 +6,7 @@ import { inspectCommand } from './commands/inspect.js';
 import { initCommand } from './commands/init.js';
 import { versionCommand } from './commands/version.js';
 
-const PACKAGE_VERSION = '0.0.1';
+const PACKAGE_VERSION = '1.1.0';
 
 // Create CLI program
 const program = new Command();

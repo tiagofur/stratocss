@@ -6,7 +6,7 @@ import { toPx, getColor } from '../utils/helpers';
  */
 export const spacingRules: Rule[] = [
   // Padding
-  [/^p-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value]) => {
+  [/^p-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value], { theme }) => {
     const props = {
       t: 'padding-top',
       b: 'padding-bottom',
@@ -16,13 +16,21 @@ export const spacingRules: Rule[] = [
       y: ['padding-top', 'padding-bottom']
     };
     const prop = direction ? props[direction as keyof typeof props] : 'padding';
+    const finalValue = (theme as any).spacing?.[value] || toPx(value);
+
+    if (Array.isArray(prop)) {
+      const result: any = {};
+      prop.forEach(p => result[p] = finalValue);
+      return result;
+    }
+
     return {
-      [prop as string]: toPx(value)
+      [prop as string]: finalValue
     };
   }],
 
   // Margin
-  [/^m-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value]) => {
+  [/^m-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value], { theme }) => {
     const props = {
       t: 'margin-top',
       b: 'margin-bottom',
@@ -32,15 +40,36 @@ export const spacingRules: Rule[] = [
       y: ['margin-top', 'margin-bottom']
     };
     const prop = direction ? props[direction as keyof typeof props] : 'margin';
+    const finalValue = (theme as any).spacing?.[value] || toPx(value);
+
+    if (Array.isArray(prop)) {
+      const result: any = {};
+      prop.forEach(p => result[p] = finalValue);
+      return result;
+    }
+
     return {
-      [prop as string]: toPx(value)
+      [prop as string]: finalValue
+    };
+  }],
+
+  // Gap
+  [/^gap-?(.+)$/, ([, value], { theme }) => {
+    return {
+      'gap': (theme as any).spacing?.[value] || toPx(value)
+    };
+  }],
+  [/^gap-(x|y)-?(.+)$/, ([, direction, value], { theme }) => {
+    return {
+      [`column-gap`]: direction === 'x' ? ((theme as any).spacing?.[value] || toPx(value)) : undefined,
+      [`row-gap`]: direction === 'y' ? ((theme as any).spacing?.[value] || toPx(value)) : undefined
     };
   }],
 
   // Space between (for flex/grid gap)
-  [/^space-?(x|y)?-?(.+)$/, ([, direction, value]) => {
+  [/^space-?(x|y)?-?(.+)$/, ([, direction, value], { theme }) => {
     return {
-      [`gap${direction || ''}`]: toPx(value)
+      [`gap${direction || ''}`]: (theme as any).spacing?.[value] || toPx(value)
     };
   }]
 ];
@@ -80,19 +109,25 @@ export const layoutRules: Rule[] = [
  */
 export const colorRules: Rule[] = [
   // Text color
-  [/^text-(.+)$/, ([, color]) => ({
-    color: getColor(color, { colors: {} }) || color
-  })],
+  [/^text-(.+)$/, ([, color], { theme }) => {
+    const value = getColor(color, theme);
+    if (!value) return undefined;
+    return { color: value };
+  }],
 
   // Background color
-  [/^bg-(.+)$/, ([, color]) => ({
-    'background-color': getColor(color, { colors: {} }) || color
-  })],
+  [/^bg-(.+)$/, ([, color], { theme }) => {
+    const value = getColor(color, theme);
+    if (!value) return undefined;
+    return { 'background-color': value };
+  }],
 
   // Border color
-  [/^border-(.+)$/, ([, color]) => ({
-    'border-color': getColor(color, { colors: {} }) || color
-  })]
+  [/^border-(.+)$/, ([, color], { theme }) => {
+    const value = getColor(color, theme);
+    if (!value) return undefined;
+    return { 'border-color': value };
+  }]
 ];
 
 /**
@@ -100,43 +135,27 @@ export const colorRules: Rule[] = [
  */
 export const typographyRules: Rule[] = [
   // Font size
-  [/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl|9xl)$/, ([, size]) => {
-    return {
-      'font-size': `var(--font-size-${size}, ${size})`
-    };
+  [/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl|9xl)$/, ([, size], { theme }) => {
+    const fontSize = (theme as any).fontSize?.[size];
+    if (fontSize) {
+      return { 'font-size': fontSize };
+    }
   }],
 
   // Font weight
-  [/^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/, ([, weight]) => {
-    const weights: Record<string, string> = {
-      thin: '100',
-      extralight: '200',
-      light: '300',
-      normal: '400',
-      medium: '500',
-      semibold: '600',
-      bold: '700',
-      extrabold: '800',
-      black: '900'
-    };
-    return {
-      'font-weight': weights[weight]
-    };
+  [/^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/, ([, weight], { theme }) => {
+    const fontWeight = (theme as any).fontWeight?.[weight];
+    if (fontWeight) {
+      return { 'font-weight': fontWeight };
+    }
   }],
 
   // Line height
-  [/^leading-(none|tight|snug|normal|relaxed|loose)$/, ([, height]) => {
-    const heights: Record<string, string> = {
-      none: '1',
-      tight: '1.25',
-      snug: '1.375',
-      normal: '1.5',
-      relaxed: '1.625',
-      loose: '2'
-    };
-    return {
-      'line-height': heights[height]
-    };
+  [/^leading-(none|tight|snug|normal|relaxed|loose)$/, ([, height], { theme }) => {
+    const lineHeight = (theme as any).lineHeight?.[height];
+    if (lineHeight) {
+      return { 'line-height': lineHeight };
+    }
   }],
 
   // Text align
@@ -163,20 +182,11 @@ export const borderRules: Rule[] = [
   ['border-8', { 'border-width': '8px', 'border-style': 'solid' }],
 
   // Border radius
-  [/^rounded-(none|sm|md|lg|xl|2xl|3xl|full)$/, ([, size]) => {
-    const sizes: Record<string, string> = {
-      none: '0',
-      sm: '0.125rem',
-      md: '0.375rem',
-      lg: '0.5rem',
-      xl: '0.75rem',
-      '2xl': '1rem',
-      '3xl': '1.5rem',
-      full: '9999px'
-    };
-    return {
-      'border-radius': sizes[size]
-    };
+  [/^rounded-?(none|sm|md|lg|xl|2xl|3xl|full)?$/, ([, size], { theme }) => {
+    const value = (theme as any).borderRadius?.[size || 'DEFAULT'];
+    if (value) {
+      return { 'border-radius': value };
+    }
   }]
 ];
 
@@ -254,6 +264,61 @@ export const gridRules: Rule[] = [
 ];
 
 /**
+ * Base effects rules (shadow, opacity)
+ */
+export const effectsRules: Rule[] = [
+  [/^shadow-?(.*)$/, ([, value], { theme }) => {
+    const shadowValue = (theme as any).boxShadow?.[value || 'DEFAULT'] || (theme as any).boxShadow?.[value];
+    if (shadowValue) {
+      return { 'box-shadow': shadowValue };
+    }
+    // If it's a specific value not in theme, try to use it directly
+    if (value && value.startsWith('[') && value.endsWith(']')) {
+      return { 'box-shadow': value.slice(1, -1) };
+    }
+  }],
+  [/^opacity-(.+)$/, ([, value]) => ({
+    opacity: parseFloat(value) / 100
+  })]
+];
+
+/**
+ * Base transition rules
+ */
+export const transitionRules: Rule[] = [
+  [/^transition-?(.*)$/, ([, value]) => {
+    const props: any = {
+      all: 'all',
+      none: 'none',
+      DEFAULT: 'color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter',
+      colors: 'color, background-color, border-color, text-decoration-color, fill, stroke',
+      opacity: 'opacity',
+      shadow: 'box-shadow',
+      transform: 'transform'
+    };
+    return {
+      'transition-property': props[value || 'DEFAULT'] || value,
+      'transition-timing-function': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      'transition-duration': '150ms'
+    };
+  }],
+  [/^duration-(.+)$/, ([, value]) => ({
+    'transition-duration': value.endsWith('ms') ? value : `${value}ms`
+  })],
+  [/^ease-(linear|in|out|in-out)$/, ([, value]) => {
+    const eases: any = {
+      linear: 'linear',
+      in: 'cubic-bezier(0.4, 0, 1, 1)',
+      out: 'cubic-bezier(0, 0, 0.2, 1)',
+      'in-out': 'cubic-bezier(0.4, 0, 0.2, 1)'
+    };
+    return {
+      'transition-timing-function': eases[value]
+    };
+  }]
+];
+
+/**
  * All base rules combined
  */
 export const baseRules: Rule[] = [
@@ -263,5 +328,7 @@ export const baseRules: Rule[] = [
   ...typographyRules,
   ...borderRules,
   ...flexboxRules,
-  ...gridRules
+  ...gridRules,
+  ...effectsRules,
+  ...transitionRules
 ];

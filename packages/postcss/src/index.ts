@@ -11,7 +11,6 @@ export interface StratoPostcssOptions extends StratoConfig {
 
   /**
    * Include paths for scanning
-   * @default ['src/**/*.{html,js,ts,jsx,tsx,vue,svelte}']
    */
   include?: string[];
 
@@ -106,5 +105,5 @@ export default function stratoPostcss(options: StratoPostcssOptions = {}): Plugi
 // Export for PostCSS plugin detection
 stratoPostcss.postcss = true;
 
-export { stratoPostcss as default, createGenerator };
+export { createGenerator };
 export type { StratoPostcssOptions, StratoConfig };

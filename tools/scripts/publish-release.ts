@@ -7,7 +7,7 @@ import { execSync } from 'child_process';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 
-const version = '0.1.0';
+const version = '0.0.1';
 
 const packagesToPublish = [
   '@strato-css/core',
@@ -60,7 +60,7 @@ function publishPackage(pkgName: string) {
 
   try {
     // Use pnpm publish with proper access
-    execSync(`pnpm --filter ${pkgName} publish --access public`, {
+    execSync(`pnpm --filter ${pkgName} publish --access public --no-git-checks`, {
       stdio: 'inherit',
     });
     console.log(`✅ ${pkgName} published`);

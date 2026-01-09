@@ -4,7 +4,7 @@
  */
 
 import { execSync } from 'child_process';
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 interface PackageInfo {
@@ -28,9 +28,7 @@ const packages: PackageInfo[] = [];
 function getPackageDirs(dir: string): string[] {
   if (!existsSync(dir)) return [];
 
-  return execSync('ls -1', { cwd: dir, encoding: 'utf-8' })
-    .split('\n')
-    .filter((name) => name && !name.startsWith('.'));
+  return readdirSync(dir).filter((name) => name && !name.startsWith('.'));
 }
 
 // Get test info for a package
@@ -129,15 +127,15 @@ async function main() {
   const withCoverage = packages.filter((p) => p.coverage).length;
   const avgCoverage = withCoverage > 0
     ? packages
-        .filter((p) => p.coverage)
-        .reduce((sum, p) => {
-          const avg =
-            (p.coverage!.lines +
-              p.coverage!.functions +
-              p.coverage!.branches +
-              p.coverage!.statements) / 4;
-          return sum + avg;
-        }, 0) / withCoverage
+      .filter((p) => p.coverage)
+      .reduce((sum, p) => {
+        const avg =
+          (p.coverage!.lines +
+            p.coverage!.functions +
+            p.coverage!.branches +
+            p.coverage!.statements) / 4;
+        return sum + avg;
+      }, 0) / withCoverage
     : 0;
 
   console.log(`Total packages: ${packages.length}`);

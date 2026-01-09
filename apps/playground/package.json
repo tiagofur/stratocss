@@ -33,7 +33,6 @@
     "@testing-library/user-event": "^14.5.1",
     "@types/react": "^18.2.47",
     "@types/react-dom": "^18.2.18",
-    "@types/split-grid": "^1.0.2",
     "@vitejs/plugin-react": "^4.2.1",
     "jsdom": "^23.0.1",
     "typescript": "^5.3.3",

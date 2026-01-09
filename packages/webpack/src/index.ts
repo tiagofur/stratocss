@@ -25,7 +25,6 @@ export interface StratoWebpackOptions extends StratoConfig {
 
   /**
    * Include paths for scanning
-   * @default ['src/**/*.{html,js,ts,jsx,tsx,vue,svelte}']
    */
   include?: string[];
 

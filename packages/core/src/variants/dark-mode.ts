@@ -4,16 +4,12 @@ import type { Variant } from '../types';
  * Dark mode variant
  * Example: dark:text-white
  */
-export const darkModeVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('dark:')) {
-      return {
-        input: input.slice(5),
-        matcher: input,
-        selector: '@media (prefers-color-scheme: dark)',
-        layer: 'utilities'
-      };
-    }
+export const darkModeVariant: Variant = (input: string) => {
+  if (input.startsWith('dark:')) {
+    return {
+      matcher: input.slice(5),
+      selector: (s: string) => `@media (prefers-color-scheme: dark) { ${s} }`
+    };
   }
 };
 
@@ -22,15 +18,11 @@ export const darkModeVariant: Variant = {
  * Requires .dark class on parent
  * Example: dark:text-white
  */
-export const darkModeClassVariant: Variant = {
-  match: (input: string) => {
-    if (input.startsWith('dark:')) {
-      return {
-        input: input.slice(5),
-        matcher: input,
-        selector: '.dark &',
-        layer: 'utilities'
-      };
-    }
+export const darkModeClassVariant: Variant = (input: string) => {
+  if (input.startsWith('dark:')) {
+    return {
+      matcher: input.slice(5),
+      selector: (s: string) => `.dark ${s}`
+    };
   }
 };

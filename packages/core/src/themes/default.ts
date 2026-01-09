@@ -1,4 +1,4 @@
-import type { Theme } from '@unocss/core';
+import type { Theme } from '../types';
 import { DEFAULT_BREAKPOINTS, DEFAULT_COLORS, DEFAULT_FONT_SIZES, DEFAULT_SPACING } from '../constants';
 
 /**
