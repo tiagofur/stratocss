@@ -52,6 +52,21 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
   const VIRTUAL_ID = 'virtual:strato.css';
   const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID + '.css';
   let viteConfig: ResolvedConfig;
+  let generatedCss = '';
+
+  // Generate CSS on init
+  const generateCss = async () => {
+    const root = viteConfig ? viteConfig.root : process.cwd();
+    const normalizePath = (p: string) => p.replace(/\\/g, '/');
+    const absoluteInclude = include.map(p => {
+      const joined = path.isAbsolute(p) ? p : path.resolve(root, p);
+      return normalizePath(joined);
+    });
+    const result = await generator.generateFromFiles(absoluteInclude, exclude);
+    generatedCss = result.css;
+    console.log(`[strato:vite] Generated CSS length: ${result.css.length}`);
+    return result.css;
+  };
 
   return {
     name: '@strato-css/vite',
@@ -59,6 +74,27 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
 
     configResolved(config) {
       viteConfig = config;
+      // Generate CSS initially when config is resolved
+      generateCss();
+    },
+
+    transformIndexHtml: {
+      enforce: 'pre',
+      async transform(html) {
+        // If CSS not generated yet, generate it now
+        if (inject && !generatedCss) {
+          await generateCss();
+        }
+
+        if (inject && generatedCss) {
+          // Inject CSS into head
+          return html.replace(
+            '</head>',
+            `  <style data-strato-css>${generatedCss}</style>\n</head>`
+          );
+        }
+        return html;
+      },
     },
 
     resolveId(id) {
@@ -85,15 +121,27 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
 
         console.log(`[strato:vite] Generated CSS length: ${result.css.length}`);
 
-        return result.css;
+        // Return JavaScript that injects the CSS
+        return {
+          code: `if (typeof document !== 'undefined') {
+            const style = document.createElement('style');
+            style.textContent = ${JSON.stringify(result.css)};
+            document.head.appendChild(style);
+          }`,
+          map: null
+        };
       }
       return null;
     },
 
     // Handle HMR
-    handleHotUpdate({ file, server }) {
+    async handleHotUpdate({ file, server }) {
       const isRelevant = /\.(html|js|ts|jsx|tsx|vue|svelte|astro)$/.test(file);
       if (isRelevant) {
+        // Regenerate CSS
+        await generateCss();
+
+        // Invalidate virtual module
         const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID);
         if (mod) {
           server.moduleGraph.invalidateModule(mod);

@@ -1,0 +1,455 @@
+---
+import 'virtual:strato.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>StratoCSS - Complete Demo</title>
+	</head>
+	<body class="bg-gray-50">
+		<!-- Navigation -->
+		<nav class="bg-white shadow-md sticky top-0 z-50">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex justify-between items-center h-16">
+					<div class="flex items-center gap-2">
+						<div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg"></div>
+						<span class="text-xl font-bold text-gray-900">StratoCSS</span>
+					</div>
+					<div class="hidden md:flex items-center gap-6">
+						<a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Features</a>
+						<a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Documentation</a>
+						<a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Examples</a>
+						<button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-colors">
+							Get Started
+						</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Hero Section -->
+		<section class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 py-20 px-4">
+			<div class="max-w-6xl mx-auto text-center">
+				<div class="inline-block px-4 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6">
+					🚀 Now with Astro 5.16.8 Support
+				</div>
+				<h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+					Build Modern UIs<br>
+					<span class="text-yellow-300">Lightning Fast</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-10">
+					A utility-first CSS framework powered by UnoCSS. No CSS files, instant HMR, and full TypeScript support.
+				</p>
+				<div class="flex flex-col sm:flex-row gap-4 justify-center">
+					<button class="px-8 py-4 bg-white text-purple-700 rounded-xl font-bold text-lg hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl">
+						Start Building →
+					</button>
+					<button class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-all">
+						View on GitHub
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Stats Section -->
+		<section class="py-12 bg-white border-b">
+			<div class="max-w-7xl mx-auto px-4">
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+					<div class="text-center">
+						<div class="text-4xl font-bold text-blue-600 mb-2">100x</div>
+						<p class="text-gray-600">Faster HMR</p>
+					</div>
+					<div class="text-center">
+						<div class="text-4xl font-bold text-purple-600 mb-2">0kb</div>
+						<p class="text-gray-600">CSS Runtime</p>
+					</div>
+					<div class="text-center">
+						<div class="text-4xl font-bold text-pink-600 mb-2">100%</div>
+						<p class="text-gray-600">TypeScript</p>
+					</div>
+					<div class="text-center">
+						<div class="text-4xl font-bold text-green-600 mb-2">∞</div>
+						<p class="text-gray-600">Customizable</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Typography Section -->
+		<section class="py-16 px-4">
+			<div class="max-w-7xl mx-auto">
+				<div class="text-center mb-12">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Typography System</h2>
+					<p class="text-xl text-gray-600">Beautiful typography out of the box</p>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-8">
+					<div class="bg-white rounded-2xl shadow-lg p-8">
+						<h3 class="text-2xl font-bold text-gray-900 mb-6">Headings</h3>
+						<div class="space-y-4">
+							<div>
+								<span class="text-sm text-gray-500 font-mono">h1 - text-6xl font-extrabold</span>
+								<h1 class="text-6xl font-extrabold text-gray-900 mt-1">Heading 1</h1>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">h2 - text-5xl font-bold</span>
+								<h2 class="text-5xl font-bold text-gray-900 mt-1">Heading 2</h2>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">h3 - text-4xl font-semibold</span>
+								<h3 class="text-4xl font-semibold text-gray-900 mt-1">Heading 3</h3>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">h4 - text-3xl font-medium</span>
+								<h4 class="text-3xl font-medium text-gray-900 mt-1">Heading 4</h4>
+							</div>
+						</div>
+					</div>
+
+					<div class="bg-white rounded-2xl shadow-lg p-8">
+						<h3 class="text-2xl font-bold text-gray-900 mb-6">Text Styles</h3>
+						<div class="space-y-4">
+							<div>
+								<span class="text-sm text-gray-500 font-mono">Lead paragraph</span>
+								<p class="text-xl text-gray-700 leading-relaxed mt-1">
+									This is a lead paragraph that stands out from regular text. Great for introductions.
+								</p>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">text-sm text-gray-500 italic</span>
+								<p class="text-sm text-gray-500 italic mt-1">
+									This is small italic text for captions and notes.
+								</p>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">text-lg font-semibold text-blue-600</span>
+								<p class="text-lg font-semibold text-blue-600 mt-1">
+									Important text in a highlighted color.
+								</p>
+							</div>
+							<div>
+								<span class="text-sm text-gray-500 font-mono">line-through text-gray-400</span>
+								<p class="line-through text-gray-400 mt-1">
+									Deleted text with strikethrough styling.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Components Showcase -->
+		<section class="py-16 px-4 bg-gray-100">
+			<div class="max-w-7xl mx-auto">
+				<div class="text-center mb-12">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Component Library</h2>
+					<p class="text-xl text-gray-600">Beautiful components built with utility classes</p>
+				</div>
+
+				<!-- Cards Grid -->
+				<div class="grid md:grid-cols-3 gap-6 mb-12">
+					<!-- Card 1 -->
+					<div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
+						<div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-400"></div>
+						<div class="p-6">
+							<div class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-2">Component</div>
+							<h3 class="text-xl font-bold text-gray-900 mb-2">Basic Card</h3>
+							<p class="text-gray-600 mb-4">A simple card component with image and content sections.</p>
+							<a href="#" class="text-blue-600 font-semibold hover:text-blue-700">Learn more →</a>
+						</div>
+					</div>
+
+					<!-- Card 2 -->
+					<div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
+						<div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500"></div>
+						<div class="p-6">
+							<div class="text-xs font-semibold text-purple-600 uppercase tracking-wide mb-2">Layout</div>
+							<h3 class="text-xl font-bold text-gray-900 mb-2">Flexbox Cards</h3>
+							<p class="text-gray-600 mb-4">Responsive grid layouts using flex and grid utilities.</p>
+							<a href="#" class="text-purple-600 font-semibold hover:text-purple-700">Learn more →</a>
+						</div>
+					</div>
+
+					<!-- Card 3 -->
+					<div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
+						<div class="h-48 bg-gradient-to-br from-orange-500 to-red-500"></div>
+						<div class="p-6">
+							<div class="text-xs font-semibold text-orange-600 uppercase tracking-wide mb-2">Effects</div>
+							<h3 class="text-xl font-bold text-gray-900 mb-2">Hover Effects</h3>
+							<p class="text-gray-600 mb-4">Smooth transitions and hover states on all elements.</p>
+							<a href="#" class="text-orange-600 font-semibold hover:text-orange-700">Learn more →</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Buttons Showcase -->
+				<div class="bg-white rounded-2xl shadow-lg p-8">
+					<h3 class="text-2xl font-bold text-gray-900 mb-6">Buttons</h3>
+					<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+						<div>
+							<h4 class="text-sm font-semibold text-gray-700 mb-3">Solid Buttons</h4>
+							<div class="flex flex-wrap gap-3">
+								<button class="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+									Primary
+								</button>
+								<button class="px-6 py-2.5 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+									Success
+								</button>
+								<button class="px-6 py-2.5 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors">
+									Danger
+								</button>
+							</div>
+						</div>
+						<div>
+							<h4 class="text-sm font-semibold text-gray-700 mb-3">Outline Buttons</h4>
+							<div class="flex flex-wrap gap-3">
+								<button class="px-6 py-2.5 border-2 border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition-colors">
+									Primary
+								</button>
+								<button class="px-6 py-2.5 border-2 border-green-600 text-green-600 rounded-lg font-medium hover:bg-green-50 transition-colors">
+									Success
+								</button>
+								<button class="px-6 py-2.5 border-2 border-red-600 text-red-600 rounded-lg font-medium hover:bg-red-50 transition-colors">
+									Danger
+								</button>
+							</div>
+						</div>
+						<div>
+							<h4 class="text-sm font-semibold text-gray-700 mb-3">Button Sizes</h4>
+							<div class="flex flex-wrap gap-3 items-center">
+								<button class="px-3 py-1.5 bg-purple-600 text-white rounded text-sm font-medium hover:bg-purple-700">
+									Small
+								</button>
+								<button class="px-5 py-2.5 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700">
+									Default
+								</button>
+								<button class="px-8 py-4 bg-purple-600 text-white rounded-xl text-lg font-medium hover:bg-purple-700">
+									Large
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Alerts & Badges -->
+		<section class="py-16 px-4">
+			<div class="max-w-7xl mx-auto">
+				<div class="grid md:grid-cols-2 gap-8">
+					<!-- Alerts -->
+					<div class="bg-white rounded-2xl shadow-lg p-8">
+						<h3 class="text-2xl font-bold text-gray-900 mb-6">Alerts</h3>
+						<div class="space-y-4">
+							<div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r">
+								<p class="font-semibold text-blue-900">Information</p>
+								<p class="text-blue-700 text-sm">This is an informational alert message.</p>
+							</div>
+							<div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-r">
+								<p class="font-semibold text-green-900">Success</p>
+								<p class="text-green-700 text-sm">Your changes have been saved successfully!</p>
+							</div>
+							<div class="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-r">
+								<p class="font-semibold text-yellow-900">Warning</p>
+								<p class="text-yellow-700 text-sm">Please review before proceeding.</p>
+							</div>
+							<div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-r">
+								<p class="font-semibold text-red-900">Error</p>
+								<p class="text-red-700 text-sm">Something went wrong. Please try again.</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Badges & Tags -->
+					<div class="bg-white rounded-2xl shadow-lg p-8">
+						<h3 class="text-2xl font-bold text-gray-900 mb-6">Badges & Tags</h3>
+						<div class="space-y-6">
+							<div>
+								<h4 class="text-sm font-semibold text-gray-700 mb-3">Default Badges</h4>
+								<div class="flex flex-wrap gap-2">
+									<span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Default</span>
+									<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Blue</span>
+									<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Green</span>
+									<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Purple</span>
+									<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">Orange</span>
+								</div>
+							</div>
+							<div>
+								<h4 class="text-sm font-semibold text-gray-700 mb-3">Soft Badges</h4>
+								<div class="flex flex-wrap gap-2">
+									<span class="px-3 py-1 bg-blue-500 text-white rounded-lg text-sm font-medium">New</span>
+									<span class="px-3 py-1 bg-green-500 text-white rounded-lg text-sm font-medium">Updated</span>
+									<span class="px-3 py-1 bg-purple-500 text-white rounded-lg text-sm font-medium">Featured</span>
+									<span class="px-3 py-1 bg-orange-500 text-white rounded-lg text-sm font-medium">Popular</span>
+								</div>
+							</div>
+							<div>
+								<h4 class="text-sm font-semibold text-gray-700 mb-3">Status Indicators</h4>
+								<div class="flex flex-wrap gap-3">
+									<div class="flex items-center gap-2">
+										<span class="w-2.5 h-2.5 bg-green-500 rounded-full"></span>
+										<span class="text-sm text-gray-700">Active</span>
+									</div>
+									<div class="flex items-center gap-2">
+										<span class="w-2.5 h-2.5 bg-yellow-500 rounded-full"></span>
+										<span class="text-sm text-gray-700">Pending</span>
+									</div>
+									<div class="flex items-center gap-2">
+										<span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+										<span class="text-sm text-gray-700">Inactive</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Spacing & Layout Demo -->
+		<section class="py-16 px-4 bg-gray-900 text-white">
+			<div class="max-w-7xl mx-auto">
+				<div class="text-center mb-12">
+					<h2 class="text-4xl font-bold mb-4">Spacing & Layout</h2>
+					<p class="text-xl text-gray-400">Powerful spacing utilities for perfect layouts</p>
+				</div>
+
+				<div class="grid md:grid-cols-4 gap-4 mb-8">
+					<div class="bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-xl">
+						<h4 class="font-bold mb-2">Padding</h4>
+						<p class="text-sm text-blue-100">p-4, p-6, p-8 for consistent spacing</p>
+					</div>
+					<div class="bg-gradient-to-br from-purple-600 to-purple-700 p-6 rounded-xl">
+						<h4 class="font-bold mb-2">Margins</h4>
+						<p class="text-sm text-purple-100">m-4, my-2, mx-auto for flexible gaps</p>
+					</div>
+					<div class="bg-gradient-to-br from-pink-600 to-pink-700 p-6 rounded-xl">
+						<h4 class="font-bold mb-2">Gaps</h4>
+						<p class="text-sm text-pink-100">gap-2, gap-4, gap-6 for grid/flex spacing</p>
+					</div>
+					<div class="bg-gradient-to-br from-orange-600 to-orange-700 p-6 rounded-xl">
+						<h4 class="font-bold mb-2">Responsive</h4>
+						<p class="text-sm text-orange-100">sm:, md:, lg: breakpoints</p>
+					</div>
+				</div>
+
+				<div class="bg-white/10 backdrop-blur rounded-2xl p-8">
+					<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+						<div class="bg-white/20 rounded-lg p-4 text-center">
+							<div class="text-2xl font-bold">gap-1</div>
+						</div>
+						<div class="bg-white/20 rounded-lg p-6 text-center">
+							<div class="text-2xl font-bold">p-6</div>
+						</div>
+						<div class="bg-white/20 rounded-lg p-8 text-center">
+							<div class="text-2xl font-bold">p-8</div>
+						</div>
+						<div class="bg-white/20 rounded-lg p-10 text-center">
+							<div class="text-2xl font-bold">p-10</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Form Elements -->
+		<section class="py-16 px-4">
+			<div class="max-w-4xl mx-auto">
+				<div class="text-center mb-12">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">Form Elements</h2>
+					<p class="text-xl text-gray-600">Beautiful form styling with utility classes</p>
+				</div>
+
+				<div class="bg-white rounded-2xl shadow-lg p-8">
+					<div class="grid md:grid-cols-2 gap-8">
+						<div>
+							<label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+							<input
+								type="email"
+								placeholder="you@example.com"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+							/>
+						</div>
+						<div>
+							<label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+							<input
+								type="password"
+								placeholder="••••••••"
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+							/>
+						</div>
+					</div>
+
+					<div class="mt-6">
+						<label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+						<textarea
+							rows="4"
+							placeholder="Your message here..."
+							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all resize-none"
+						></textarea>
+					</div>
+
+					<div class="mt-6">
+						<label class="flex items-center gap-3 cursor-pointer">
+							<input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+							<span class="text-gray-700">I agree to the terms and conditions</span>
+						</label>
+					</div>
+
+					<div class="mt-8">
+						<button class="w-full px-8 py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition-colors shadow-lg">
+							Submit Form
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="bg-gray-900 text-white py-12 px-4">
+			<div class="max-w-7xl mx-auto">
+				<div class="grid md:grid-cols-4 gap-8 mb-8">
+					<div>
+						<div class="flex items-center gap-2 mb-4">
+							<div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg"></div>
+							<span class="text-xl font-bold">StratoCSS</span>
+						</div>
+						<p class="text-gray-400">The modern utility-first CSS framework for Astro and beyond.</p>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4">Product</h4>
+						<ul class="space-y-2 text-gray-400">
+							<li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">Examples</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4">Community</h4>
+						<ul class="space-y-2 text-gray-400">
+							<li><a href="#" class="hover:text-white transition-colors">GitHub</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">Discord</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">Twitter</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4">Legal</h4>
+						<ul class="space-y-2 text-gray-400">
+							<li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+							<li><a href="#" class="hover:text-white transition-colors">License</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+					<p>&copy; 2025 StratoCSS. Built with Astro 5.16.8</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

@@ -2,7 +2,18 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(npm create astro@latest:*)",
+      "Bash(pnpm install)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm dev)",
+      "Bash(pnpm build:*)",
+      "Bash(npm run dev)",
+      "Bash(pnpm --filter @strato-css/vite build:*)",
+      "Bash(pnpm --filter @strato-css/core build:*)",
+      "Bash(npm run build)",
+      "Bash(timeout 5s npm run dev:*)",
+      "Bash(timeout:*)"
     ]
   }
 }

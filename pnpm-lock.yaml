@@ -140,6 +140,15 @@ importers:
         specifier: ^1.1.0
         version: 1.6.1(@types/node@20.19.27)(jsdom@23.2.0)
 
+  apps/strato-demo:
+    dependencies:
+      '@strato-css/vite':
+        specifier: workspace:^
+        version: link:../../packages/vite
+      astro:
+        specifier: ^5.16.8
+        version: 5.16.8(@types/node@20.19.27)(tsx@4.21.0)(typescript@5.9.3)
+
   apps/test-astro:
     dependencies:
       '@strato-css/preset-base':

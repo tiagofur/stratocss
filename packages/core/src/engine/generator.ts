@@ -3,7 +3,7 @@ import fg from 'fast-glob';
 import fs from 'node:fs/promises';
 import type { GenerateResult, StratoContext, UserConfig } from '../types';
 import { defaultTheme } from '../themes';
-import { baseRules, spacingRules, effectsRules, transitionRules } from '../rules/base';
+import { baseRules } from '../rules/base';
 import { commonShortcuts } from '../shortcuts/common';
 import { stateVariants, createResponsiveVariants, darkModeVariant } from '../variants';
 
@@ -16,7 +16,7 @@ import { stateVariants, createResponsiveVariants, darkModeVariant } from '../var
 export function createGenerator(userConfig: UserConfig = {}): StratoGenerator {
   // Merge user config with defaults
   const config: UnoConfig = {
-    rules: [...baseRules, ...spacingRules, ...effectsRules, ...transitionRules],
+    rules: [...baseRules],
     shortcuts: commonShortcuts,
     variants: [
       ...stateVariants,
