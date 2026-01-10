@@ -1,5 +1,6 @@
 import type { Rule } from '../types';
 import { toPx, getColor } from '../utils/helpers';
+import { isValidSpacing } from '../utils/validators';
 
 /**
  * Base spacing rules (padding, margin, gap)
@@ -7,6 +8,8 @@ import { toPx, getColor } from '../utils/helpers';
 export const spacingRules: Rule[] = [
   // Padding
   [/^p-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value], { theme }) => {
+    if (!isValidSpacing(value, (theme as any).spacing || {})) return undefined;
+    
     const props = {
       t: 'padding-top',
       b: 'padding-bottom',
@@ -31,6 +34,8 @@ export const spacingRules: Rule[] = [
 
   // Margin
   [/^m-?(x|y|t|b|r|l)?-?(.+)$/, ([, direction, value], { theme }) => {
+    if (!isValidSpacing(value, (theme as any).spacing || {})) return undefined;
+
     const props = {
       t: 'margin-top',
       b: 'margin-bottom',
@@ -55,11 +60,13 @@ export const spacingRules: Rule[] = [
 
   // Gap
   [/^gap-?(.+)$/, ([, value], { theme }) => {
+    if (!isValidSpacing(value, (theme as any).spacing || {})) return undefined;
     return {
       'gap': (theme as any).spacing?.[value] || toPx(value)
     };
   }],
   [/^gap-(x|y)-?(.+)$/, ([, direction, value], { theme }) => {
+    if (!isValidSpacing(value, (theme as any).spacing || {})) return undefined;
     return {
       [`column-gap`]: direction === 'x' ? ((theme as any).spacing?.[value] || toPx(value)) : undefined,
       [`row-gap`]: direction === 'y' ? ((theme as any).spacing?.[value] || toPx(value)) : undefined
@@ -68,6 +75,7 @@ export const spacingRules: Rule[] = [
 
   // Space between (for flex/grid gap)
   [/^space-?(x|y)?-?(.+)$/, ([, direction, value], { theme }) => {
+    if (!isValidSpacing(value, (theme as any).spacing || {})) return undefined;
     return {
       [`gap${direction || ''}`]: (theme as any).spacing?.[value] || toPx(value)
     };
@@ -138,6 +146,14 @@ export const typographyRules: Rule[] = [
   [/^text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl|8xl|9xl)$/, ([, size], { theme }) => {
     const fontSize = (theme as any).fontSize?.[size];
     if (fontSize) {
+      if (Array.isArray(fontSize)) {
+        const [sizeValue, options] = fontSize;
+        const styles: any = { 'font-size': sizeValue };
+        if (options?.lineHeight) {
+          styles['line-height'] = options.lineHeight;
+        }
+        return styles;
+      }
       return { 'font-size': fontSize };
     }
   }],

@@ -121,13 +121,9 @@ export default function strato(options: StratoViteOptions = {}): Plugin {
 
         console.log(`[strato:vite] Generated CSS length: ${result.css.length}`);
 
-        // Return JavaScript that injects the CSS
+        // Return CSS directly so Vite handles injection
         return {
-          code: `if (typeof document !== 'undefined') {
-            const style = document.createElement('style');
-            style.textContent = ${JSON.stringify(result.css)};
-            document.head.appendChild(style);
-          }`,
+          code: result.css,
           map: null
         };
       }
